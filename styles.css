@@ -37,8 +37,9 @@
 body {
   font-family: "Inter", sans-serif;
   background-color:  var(--background-primary);
-  max-width: 39.20rem;
+  /* max-width: 39.20rem; */
   margin-inline: auto;
+  overflow: hidden;
 }
 
 header {
@@ -53,8 +54,11 @@ header {
 }
 
 main {
-  width: 39.20rem;
+  max-width: 39.20rem;
   margin-top: 3.88rem;
+  margin-inline: auto;
+  padding-inline: 2rem;
+  
   & span {
     font: var(--link);
     color: var(--color-brand);
@@ -71,7 +75,7 @@ main {
 }
 
 form {
-  width: 39.20rem;
+  
   margin-top: 2.75rem;
 
 }
@@ -80,31 +84,144 @@ form {
   
   display: flex;
   align-items: center;
+  
+  
   gap: 1rem;
+  
+  @media (width <= 32rem){
+    display: flex;
+    flex-direction: column;
+  }
+  
+  
 }
 
 input {
+  flex:1;
   font: 400 1rem/1.25rem "Inter", sans-serif;
-  padding: .6875rem 1.125rem;
+  padding: .6875rem  1.125rem;
   border: 2px solid ;
   border-radius: .75rem;
   border-color: var(--border-primary);
+
+  @media (width <= 32rem) {
+    width: 100%;
+  }
 }
 
 button {
+  width: 10rem; 
   font: var(--label);
   color: var(--always-white);
   background-color: var(--color-brand);
   padding: .75rem 1.5rem;
   border: none;
   border-radius: .75rem;
+  
   cursor: pointer;
+
+  @media (width <= 32rem) {
+    width: 100%;
+  }
+}
+
+.input-wrapper {
+  margin-top: 2.5rem;
+  
 }
 
 input:hover {
   border-color: var(--border-hover);
 }
 
+input:focus {
+  outline: 2px solid var(--color-brand);
+  border-color: var(--color-brand);
+  outline-offset: .1px;
+}
+
+
+
 button:hover {
   background-color: var(--color-brand-hover);
+}
+
+
+
+.radio-inner {
+  margin-bottom: .75rem;
+  display: flex;
+  
+  align-items: center;
+  gap: .75rem;
+
+  padding: 1rem .75rem;
+  cursor: pointer;
+  
+  position: relative;
+  & input,
+  & input:focus,
+  & input:hover {
+    all: unset;
+    position: absolute;
+    inset: 0;
+  }
+
+  & p {
+    font: var(--paragraph);
+    color: var(--content-secondary);
+  }
+
+  & img {
+    margin-left: auto;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+  }
+
+}
+
+.radio-image {
+  background-image: url(assets/icons/checkbox-default.svg);
+
+  width: 1rem;
+  height: 1rem;
+  
+}
+
+.radio-inner:hover, .radio-inner:focus-within {
+
+& .radio-image{
+  background-image: url(assets/icons/checkbox-hover.svg) ;
+ }
+}
+
+.radio-inner:has(:checked) {
+ & .radio-image{
+  background-image: url(assets/icons/checkbox.svg) ;
+ }
+ 
+}
+
+.remove-alert {
+  margin-top: 2.25rem;
+  margin-inline: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  height: 2.5rem;
+  background-color: var(--color-danger);
+  padding: .75rem;
+  border-radius: .75rem;
+
+  & .alert-message {
+    font: var(--label);
+    color: var(--always-white);
+  }
+
+  #close {
+    margin-left: auto;
+  }
+
 }
