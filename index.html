@@ -19,38 +19,19 @@
 
     <form>
       <div class="add">
-      <input type="text" name="item-search" id="item-search" placeholder="Adicione um novo item">
-      <button>Adicionar item</button>
+      <input type="text" name="additem" id="additem" placeholder="Adicione um novo item">
+      <button type="submit">Adicionar item</button>
       </div>
 
       <div class="input-wrapper">
-        <div class="radio-inner">
+        <div class="inner">
           <div class="radio-image"></div>
           <input type="checkbox" name ="items" value="bread" id="bread">
-          <p>Pão de forma</p>
+          <p></p>
           <img src="assets/icons/bin.svg" alt="ícone de lixeira">
         </div>
 
-        <div class="radio-inner">
-          <div class="radio-image"></div>
-          <input type="checkbox" name ="items" value="coffee" id="coffee">
-          <p>Café preto</p>
-          <img src="assets/icons/bin.svg" alt="ícone de lixeira">
-        </div>
-
-        <div class="radio-inner">
-          <div class="radio-image"></div>
-          <input type="checkbox" name ="items" value="OJ" id="OJ">
-          <p>Suco de laranja</p>
-          <img src="assets/icons/bin.svg" alt="ícone de lixeira">
-        </div>
-
-        <div class="radio-inner">
-          <div class="radio-image"></div>
-          <input type="checkbox" name ="items" value="cookie" id="cookie">
-          <p>Bolacha</p>
-          <img src="assets/icons/bin.svg" alt="ícone de lixeira">
-        </div>
+        
       </div>
 
       <div class="remove-alert">
@@ -58,13 +39,9 @@
         <span class="alert-message">O item foi removido da lista</span>
         <img id="close" src="assets/icons/close.svg" alt="ícone para fechar">
       </div>
-
-      
-
-
-    </form>
+     </form>
 
   </main>
-
+  <script src="scripts.js"></script>
 </body>
 </html>

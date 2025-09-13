@@ -148,9 +148,9 @@ button:hover {
 
 
 
-.radio-inner {
+.inner {
   margin-bottom: .75rem;
-  display: flex;
+  display: none;
   
   align-items: center;
   gap: .75rem;
@@ -177,6 +177,7 @@ button:hover {
     width: 2rem;
     height: 2rem;
     cursor: pointer;
+    z-index: 1;
   }
 
 }
@@ -189,25 +190,29 @@ button:hover {
   
 }
 
-.radio-inner:hover, .radio-inner:focus-within {
+.inner:hover, .inner:focus-within {
 
 & .radio-image{
   background-image: url(assets/icons/checkbox-hover.svg) ;
  }
 }
 
-.radio-inner:has(:checked) {
+.inner:has(:checked) {
  & .radio-image{
   background-image: url(assets/icons/checkbox.svg) ;
  }
  
 }
 
+.show-result {
+  display: flex;
+}
+
 .remove-alert {
   margin-top: 2.25rem;
   margin-inline: auto;
   width: 100%;
-  display: flex;
+  display: none;
   align-items: center;
   gap: .8rem;
   height: 2.5rem;
@@ -218,10 +223,16 @@ button:hover {
   & .alert-message {
     font: var(--label);
     color: var(--always-white);
+    
+   
+  
   }
+
+
 
   #close {
     margin-left: auto;
+    cursor: pointer;
   }
 
 }
